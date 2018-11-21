@@ -33,7 +33,7 @@
 * Restore Neo4j
   * shut down the workers
   * restore to a last known good backup
-    [Heroku](https://dashboard.heroku.com/apps/hackney-repairs-production) > GrapheneDB > Backups
+    * [Heroku Dashboard](https://dashboard.heroku.com/apps/hackney-repairs-production) > GrapheneDB > Backups
   * destroy all the existing jobs via the delayed_job web console
   * restart the workers
   * the feed system will catch up
