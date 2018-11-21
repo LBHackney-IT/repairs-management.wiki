@@ -16,6 +16,14 @@
 * Feed Worker - accesses the feed api to keep the Neo4j DB up to date - there must be only 1 feed worker
 * Worker - runs non-feed related jobs
 
+## What normal looks like
+* Background jobs are kicked off every 5 minutes
+* Web requests can take around 15s to load when the downstream system is busy
+* Some requests may take over 20s if very busy - this can happen when we are trying to request appointment
+  data from a system known as DRS. Pages are:
+  * Api::WorkOrdersController#notes_and_appointments
+  * Api::WorkOrdersController#description
+
 ## Things that can be done
 
 * Verify the API is running
@@ -43,4 +51,5 @@
     citations. However, you could follow the restore neo4j process and restore postgres before destroying all
     the jobs.
 
-
+* Stopping background tasks from being created
+  * Edit the heroku scheduler config, but `echo ` in front of each of the commands
