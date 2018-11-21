@@ -31,7 +31,7 @@
   * can be done at any time, the workers should be able to handle a restart without any data loss
 
 * Restore Neo4j
-  * shut down the workers
+  * shut down the workers (scale the feed-worker & worker dynos to zero)
   * restore to a last known good backup
     * [Heroku Dashboard](https://dashboard.heroku.com/apps/hackney-repairs-production) > GrapheneDB > Backups
   * destroy all the existing jobs via the delayed_job web console
