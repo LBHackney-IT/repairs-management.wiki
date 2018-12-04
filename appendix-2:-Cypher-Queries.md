@@ -31,3 +31,28 @@ RETURN n
 ORDER BY n.note_id DESC
 LIMIT 1
 ```
+
+## Running Cypher via Ruby
+
+Delete All
+```
+Neo4j::ActiveBase.current_session.query('MATCH (n) WHERE NOT n:`Neo4j::Migrations::SchemaMigration` DETACH DELETE n')
+```
+
+Linking work orders together so that they show up in related work orders
+```
+def cite(references)
+  pairs = references.zip(references.drop 1)
+  pairs.each do |(r1, r2)|
+    next unless r1 && r2
+    from = Graph::WorkOrder.find_by(reference: r1) || Graph::WorkOrder.create!(reference: r1, created: Time.current, property_reference: '0', source: 'console')
+    to = Graph::WorkOrder.find_by(reference: r2) || Graph::WorkOrder.create!(reference: r2, created: Time.current, property_reference: '0', source: 'console')
+    Graph::Citation.create!(from_node: from, to_node: to, extra: from.related.include?(to), source: 'console')
+  end
+end
+
+cite(['00118196', '00118197', '00118198',
+     '00118199', '00118200', '00118201', 
+     '00118202', '00118203', '00118204', 
+     '00118205'])
+```
