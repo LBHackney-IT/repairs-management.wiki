@@ -1,3 +1,7 @@
+## Plain Cypher
+
+nb: can be run via the web interface, eg: localhost:7474 or via grapheneDB web interface (heroku)
+
 Find a work order
 ```
 MATCH (n:`Graph::WorkOrder`) WHERE n.reference = 'WORK_ORDER_REF' RETURN n
