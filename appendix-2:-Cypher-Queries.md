@@ -7,6 +7,11 @@ Find a work order
 MATCH (n:`Graph::WorkOrder`) WHERE n.reference = 'WORK_ORDER_REF' RETURN n
 ```
 
+50 recent work orders
+```
+MATCH (n:`Graph::WorkOrder`) WHERE n.reference < 'A' RETURN n ORDER BY n.reference DESC LIMIT 50
+```
+
 Work orders with other related orders
 ```
 MATCH p=(n)-[*3..9 {extra: false}]-()
