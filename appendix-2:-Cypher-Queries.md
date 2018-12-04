@@ -43,6 +43,8 @@ Delete All
 Neo4j::ActiveBase.current_session.query('MATCH (n) WHERE NOT n:`Neo4j::Migrations::SchemaMigration` DETACH DELETE n')
 ```
 
+## Using the Ruby Models/Neo4j-API
+
 Linking work orders together so that they show up in related work orders
 ```
 def cite(references)
