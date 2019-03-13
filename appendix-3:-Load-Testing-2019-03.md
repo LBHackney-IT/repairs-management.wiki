@@ -28,7 +28,7 @@ CSV.foreach('data.csv', headers: true) do |row|
   FORMATS.each do |f|
     target = format(f, data)
     # Session headers grabbed from chrome network browser "copy as cURL"
-    puts "curl '#{target}' -H 'Cookie: _ga=GA1.3.1972664765.1542124283; _gid=GA1.3.1557796339.1552399676; _gat_gtag_UA_129143476_1=1; _repairs_management_session=PrVFHxNXH0g0IfUhD%2BzzGjfL1dlsiR5dkbiikmR0TBAOAigTUYP76CajRdoDq2MGnbr1n8soMOhc3T0Wv6s44zKAi5Hp85otakXcdy5KVyFXIzpRNfiytlSASf%2Bz%2FdRmxjk7RyS3xUvdJAsgiZth1%2FKRc%2BqQM1SARYvjRlezdT9YCEVuVk6IaRY%2B%2F8eiZVV3hA%3D%3D--gjhjaIVMSp1VDDQL--QtyKbgDZBKjGytsUYgKkow%3D%3D' --compressed"
+    puts "curl '#{target}' -H 'Cookie: _ga=GA1.3.1972664765.1542124283; _gid=GA1.3.1557796339.1552399676; _gat_gtag_UA_129143476_1=1; _repairs_management_session=PrVblahblahblahblahlahblahblahblahblahblahlahblahblahblahblahblahlahblahblahblahblahblahlahblahblahblahblahblahlahblahblahblahblahblahlahblahf%2Bz%2FdRmxjk7RyS3xUvdJAsgiZth1%2FKRc%2BqQM1SARYvjRlezdT9YCEVuVk6IaRY%2B%2F8eiZVV3hA%3D%3D--gjhjaIVMSp1VDDQL--QtyKbgDZBKjGytsUYgKkow%3D%3D' --compressed"
   end
 end
 ```
